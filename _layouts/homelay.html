@@ -1,56 +1,250 @@
 ---
 layout: default
 ---
-<div class="rc-landing">
-  <section class="rc-lead" aria-labelledby="lead-title">
-    <div class="rc-lead-copy">
-      <h2 id="lead-title">Explore natural ribozymes</h2>
-      <p>Ribozymes are RNA molecules that catalyse reactions ranging from RNA cleavage and splicing to peptide bond formation. Ribocentre connects each family’s sequences and structures with its catalytic mechanism and the studies behind it.</p>
-      <a class="rc-action" href="{{ '/ribozyme/' | relative_url }}">Browse ribozyme families <span class="rc-icon rc-i-arrow-right" aria-hidden="true"></span></a>
-    </div>
-    <section class="rc-specimens" aria-labelledby="specimen-title">
-      <h3 id="specimen-title">Representative structures</h3>
-      <div class="rc-plates">
-        {% for item in site.data.featured_ribozymes %}
-        <figure class="rc-plate">
-          <img src="{{ '/images/homepic/' | append: item.pdb | append: '.png' | relative_url }}" alt="Molecular structure of {{ item.name }}" {% unless forloop.first %}loading="lazy"{% endunless %}>
-          <figcaption>
-            <a class="rc-family-link" href="{{ '/docs/' | append: item.entry | append: '.html' | relative_url }}">{{ item.name }}</a>
-            <a class="rc-pdb-link" href="https://www.rcsb.org/structure/{{ item.pdb }}">PDB {{ item.pdb }} <span class="rc-icon rc-i-arrow-up-right" aria-hidden="true"></span></a>
-          </figcaption>
-        </figure>
-        {% endfor %}
+{% assign stats = site.data.ribozyme_statistics %}
+<div class="rc-portal">
+  <!-- Band 1: Deep Blue Search & Discovery Hero -->
+  <section class="rc-band rc-band-hero" aria-labelledby="hero-title">
+    <div class="rc-band-inner">
+      <div class="rc-hero-copy">
+        <h2 id="hero-title">A comprehensive database of natural ribozymes</h2>
+        <p class="rc-hero-lead">Explore all natural ribozyme families from sequence and Rfam alignment to 3D crystal structure and catalytic mechanism.</p>
+
+        <form class="rc-hero-search" action="{{ '/search.html' | relative_url }}" method="get" role="search" autocomplete="off">
+          <span class="rc-hero-search-icon" aria-hidden="true">
+            <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="9" r="6"/><path d="M13.5 13.5L17.5 17.5"/></svg>
+          </span>
+          <input type="search" name="q" id="rc-hero-query" placeholder="Search ribozyme, Rfam, or PDB (e.g. Twister, Hammerhead, 4OJI)…" aria-label="Search ribozymes" aria-autocomplete="list" aria-controls="rc-hero-suggest">
+          <button type="submit" class="rc-hero-submit">Search</button>
+          <div class="rc-hero-suggest" id="rc-hero-suggest" role="listbox" hidden></div>
+        </form>
+
+        <div class="rc-hero-examples">
+          <span>Try:</span>
+          <button type="button" class="rc-hero-chip" data-example="Twister">Twister</button>
+          <button type="button" class="rc-hero-chip" data-example="Hammerhead">Hammerhead</button>
+          <button type="button" class="rc-hero-chip" data-example="HDV">HDV</button>
+          <button type="button" class="rc-hero-chip" data-example="GlmS">GlmS</button>
+          <button type="button" class="rc-hero-chip" data-example="Group II">Group II</button>
+          <button type="button" class="rc-hero-chip" data-example="RNase P">RNase P</button>
+        </div>
+
+        <p class="rc-hero-metrics">
+          <span><strong>{{ stats.records.size }}</strong> ribozyme families</span>
+          <span aria-hidden="true">·</span>
+          <span><strong>{{ stats.pdb }}</strong> PDB structures</span>
+          <span aria-hidden="true">·</span>
+          <span><strong>{{ stats.rfam }}</strong> Rfam accessions</span>
+          <span aria-hidden="true">·</span>
+          <span><strong>{{ stats.publications }}</strong> publications</span>
+        </p>
       </div>
-      <div class="rc-plate-controls" hidden>
-        <button type="button" data-step="-1" aria-label="Previous structure"><span class="rc-icon rc-i-arrow-left" aria-hidden="true"></span></button>
-        <span class="rc-plate-counter" aria-live="polite" aria-atomic="true"></span>
-        <button type="button" data-step="1" aria-label="Next structure"><span class="rc-icon rc-i-arrow-right" aria-hidden="true"></span></button>
+    </div>
+  </section>
+
+  <!-- Band 2: Interactive Representative Ribozyme Atlas -->
+  <section class="rc-band rc-band-white" aria-labelledby="atlas-title">
+    <div class="rc-band-inner">
+      <div class="rc-section-head">
+        <div>
+          <h2 id="atlas-title">Representative ribozymes</h2>
+          <p class="rc-section-sub">Secondary structure, 3D crystal fold, active site, and catalytic mechanism</p>
+        </div>
+        <a class="rc-section-more" href="{{ '/ribozyme/' | relative_url }}">Browse all {{ stats.records.size }} families →</a>
       </div>
-    </section>
-  </section>
-  <section class="rc-collections" aria-labelledby="collections-title">
-    <h2 id="collections-title">Browse by data type</h2>
-    <div class="rc-collection-grid">
-      <a href="{{ '/sequence/' | relative_url }}"><strong>Sequences</strong><span>Find Rfam accessions and FASTA downloads.</span></a>
-      <a href="{{ '/structure/' | relative_url }}"><strong>Structures</strong><span>Look up experimental structures by PDB ID.</span></a>
-      <a href="{{ '/catalysis/' | relative_url }}"><strong>Catalysis</strong><span>Explore reactions and mechanisms by ribozyme family.</span></a>
+
+      <div class="rc-atlas-grid" data-rc-atlas>
+        <div class="rc-atlas-stage">{% for figure in site.data.home_figures %}
+          <figure class="rc-atlas-plate" data-atlas-panel="{{ forloop.index0 }}"{% unless forloop.first %} hidden{% endunless %}>
+            <a href="{{ figure.path | relative_url }}" title="Open {{ figure.title }} detail page">
+              <img src="{{ '/images/homepic/' | append: figure.image | relative_url }}" alt="{{ figure.title }}" {% unless forloop.first %}loading="lazy"{% endunless %}>
+            </a>
+          </figure>{% endfor %}
+        </div>
+
+        <div class="rc-atlas-list" role="tablist" aria-label="Representative ribozymes">{% for figure in site.data.home_figures %}
+          <div class="rc-atlas-item{% if forloop.first %} is-active{% endif %}" data-atlas-item="{{ forloop.index0 }}">
+            <button type="button" class="rc-atlas-select" role="tab" aria-selected="{% if forloop.first %}true{% else %}false{% endif %}" data-atlas-trigger="{{ forloop.index0 }}">
+              <span class="rc-atlas-num">0{{ forloop.index }}</span>
+              <span class="rc-atlas-text">
+                <strong>{{ figure.title }}</strong>
+                <span>{{ figure.meta }}</span>
+              </span>
+            </button>
+            <a class="rc-atlas-link" href="{{ figure.path | relative_url }}">Details →</a>
+          </div>{% endfor %}
+        </div>
+      </div>
     </div>
   </section>
-  {% include family-statistics.html %}
-  <div class="rc-home-columns">
-    <div class="rc-reference-column">
-      <section class="rc-paper-panel" aria-labelledby="guide-title">
-        <h2 id="guide-title">Ribozyme background</h2>
-        <p class="rc-source-note">Adapted from <a href="https://en.wikipedia.org/wiki/Ribozyme">Wikipedia</a>. References accompany each topic.</p>
-        {{ content }}
-      </section>
-      <section class="rc-paper-panel rc-cite" aria-labelledby="citation-title">
-        <h2 id="citation-title">Cite Ribocentre</h2>
-        <a href="https://doi.org/10.1093/nar/gkac840"><strong>Ribocentre: a database of ribozymes</strong></a>
-        <p>Jie Deng, Yaohuang Shi, Xuemei Peng, Yuanlin He, Xiaoxue Chen, Mengxiao Li, Xiaowei Lin, Wenjian Liao, Yuanyin Huang, Taijiao Jiang, David M.J. Lilley, Zhichao Miao, and Lin Huang</p>
-        <p><i>Nucleic Acids Research</i> · <a href="https://doi.org/10.1093/nar/gkac840">10.1093/nar/gkac840</a></p>
-      </section>
+
+  <!-- Band 3: Core Database Resources -->
+  <section class="rc-band rc-band-tint" aria-labelledby="resources-title">
+    <div class="rc-band-inner">
+      <div class="rc-section-head">
+        <div>
+          <h2 id="resources-title">Database resources</h2>
+          <p class="rc-section-sub">Navigate natural ribozymes by family, structure, catalytic mechanism, or application</p>
+        </div>
+        <a class="rc-section-more" href="{{ '/sequence/' | relative_url }}">Sequence search →</a>
+      </div>
+
+      <div class="rc-resource-grid">
+        <a class="rc-resource-item" href="{{ '/ribozyme/' | relative_url }}">
+          <span class="rc-res-icon" aria-hidden="true">
+            <svg viewBox="0 0 28 28" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M11.5 24.5V17.5L6.5 12.5C3.8 9.8 7.8 5.4 10.7 8.2L14 11.4L17.3 8.2C20.2 5.4 24.2 9.8 21.5 12.5L16.5 17.5V24.5"/>
+              <path d="M11.5 22.5H16.5M11.5 19.5H16.5M8.4 14.4L11.2 11.6M19.6 14.4L16.8 11.6"/>
+              <circle cx="14" cy="14.6" r="2.2" fill="currentColor" fill-opacity="0.2" stroke="none"/>
+              <circle cx="14" cy="14.6" r="1.15" fill="currentColor" stroke="none"/>
+            </svg>
+          </span>
+          <div class="rc-res-copy">
+            <div class="rc-res-top"><strong>Ribozyme Catalogue</strong><span>{{ stats.records.size }} families</span></div>
+            <p>All natural small and large ribozymes with discovery timelines, mechanisms, and references.</p>
+          </div>
+        </a>
+
+        <a class="rc-resource-item" href="{{ '/structure/' | relative_url }}">
+          <span class="rc-res-icon" aria-hidden="true">
+            <svg viewBox="0 0 28 28" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+              <g transform="rotate(38 14 14)">
+                <path d="M9.8 3.5C9.8 8.2 18.2 9.3 18.2 14C18.2 18.7 9.8 19.8 9.8 24.5"/>
+                <path d="M18.2 3.5C18.2 8.2 9.8 9.3 9.8 14C9.8 18.7 18.2 19.8 18.2 24.5"/>
+                <path d="M10.5 5.8H17.5M11.8 8.4H16.2M11.8 19.6H16.2M10.5 22.2H17.5"/>
+                <circle cx="9.8" cy="14" r="1.7" fill="currentColor" fill-opacity="0.28"/>
+                <circle cx="18.2" cy="14" r="1.7" fill="currentColor" fill-opacity="0.28"/>
+              </g>
+            </svg>
+          </span>
+          <div class="rc-res-copy">
+            <div class="rc-res-top"><strong>3D Structures</strong><span>{{ stats.pdb }} PDBs</span></div>
+            <p>Experimental X-ray, NMR, and cryo-EM structures indexed by ribozyme family and resolution.</p>
+          </div>
+        </a>
+
+        <a class="rc-resource-item" href="{{ '/catalysis/' | relative_url }}">
+          <span class="rc-res-icon" aria-hidden="true">
+            <svg viewBox="0 0 28 28" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3.5 19.5C6.8 19.5 9 18.2 11.3 16.5"/>
+              <path d="M16.7 16.5C19 18.2 21.2 19.5 24.5 19.5"/>
+              <circle cx="14" cy="15.2" r="2.8" fill="currentColor" fill-opacity="0.2"/>
+              <path d="M6.8 13C7.8 8 12.6 6.8 14.3 10.6"/>
+              <path d="M12.3 9.8L14.5 10.9L15.1 8.5"/>
+              <path d="M16.6 12.8C19 10.4 21.8 11 23 13.4"/>
+              <path d="M21 13.3L23.2 13.7L23.4 11.4"/>
+            </svg>
+          </span>
+          <div class="rc-res-copy">
+            <div class="rc-res-top"><strong>Catalysis</strong><span>Mechanisms</span></div>
+            <p>Active-site chemistry, general acid–base catalysis, and metal-ion reaction pathways.</p>
+          </div>
+        </a>
+
+        <a class="rc-resource-item" href="{{ '/sequence/' | relative_url }}">
+          <span class="rc-res-icon" aria-hidden="true">
+            <svg viewBox="0 0 28 28" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 15.2A9 9 0 0 1 23 15.2"/>
+              <path d="M8.2 15.2A5.8 5.8 0 0 1 19.8 15.2"/>
+              <path d="M11.4 15.2A2.6 2.6 0 0 1 16.6 15.2"/>
+              <path d="M4.5 18.6H9.8M12 18.6H17.5M19.8 18.6H23.5"/>
+              <path d="M4.5 21.4H8.2M10.4 21.4H18.8M21 21.4H23.5"/>
+              <path d="M4.5 24.2H11.5M13.8 24.2H16.8M19 24.2H23.5"/>
+            </svg>
+          </span>
+          <div class="rc-res-copy">
+            <div class="rc-res-top"><strong>Sequences &amp; Rfam</strong><span>{{ stats.rfam }} Rfam</span></div>
+            <p>Rfam family alignments, FASTA downloads, and RNAcentral sequence similarity search.</p>
+          </div>
+        </a>
+
+        <a class="rc-resource-item" href="{{ '/application/' | relative_url }}">
+          <span class="rc-res-icon" aria-hidden="true">
+            <svg viewBox="0 0 28 28" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5.5 22.5V15.2C3.5 13.6 3.5 9.2 7.5 9.2C11.5 9.2 11.5 13.6 9.5 15.2V22.5"/>
+              <path d="M5.5 19.8H9.5M5.5 17.2H9.5"/>
+              <path d="M12.2 14.5H16.5M14.7 12.6L16.7 14.5L14.7 16.4"/>
+              <path d="M21.2 9L22.3 13L25.5 14.5L22.3 16L21.2 20L20.1 16L17 14.5L20.1 13Z" fill="currentColor" fill-opacity="0.22"/>
+            </svg>
+          </span>
+          <div class="rc-res-copy">
+            <div class="rc-res-top"><strong>Applications</strong><span>Bioengineering</span></div>
+            <p>Ribozymes in gene regulation, RNA therapeutics, biosensors, and synthetic biology.</p>
+          </div>
+        </a>
+
+        <a class="rc-resource-item" href="{{ '/publications/' | relative_url }}">
+          <span class="rc-res-icon" aria-hidden="true">
+            <svg viewBox="0 0 28 28" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 7C4 6.1 4.7 5.5 5.5 5.5H11C12.7 5.5 14 6.8 14 8.5V22.5C14 21.4 13.1 20.5 12 20.5H5.5C4.7 20.5 4 19.8 4 19V7Z" fill="currentColor" fill-opacity="0.1"/>
+              <path d="M24 7C24 6.1 23.3 5.5 22.5 5.5H17C15.3 5.5 14 6.8 14 8.5V22.5C14 21.4 14.9 20.5 16 20.5H22.5C23.3 20.5 24 19.8 24 19V7Z"/>
+              <path d="M7 9.8H11M7 13H11M7 16.2H10M17 9.8H21M17 13H21M17 16.2H20"/>
+            </svg>
+          </span>
+          <div class="rc-res-copy">
+            <div class="rc-res-top"><strong>Publications</strong><span>{{ stats.publications }} papers</span></div>
+            <p>Curated literature index covering discovery, structural biology, and mechanism studies.</p>
+          </div>
+        </a>
+      </div>
     </div>
-    <aside class="rc-reference-column" aria-label="Database news and resources">{% include news.html %}</aside>
-  </div>
+  </section>
+
+  <!-- Band 4: Interactive Database Statistics -->
+  <section class="rc-band rc-band-white" aria-label="Database statistics">
+    <div class="rc-band-inner">
+      {% include family-statistics.html %}
+    </div>
+  </section>
+
+  <!-- Band 5: About, Background Topics, Citation & News -->
+  <section class="rc-band rc-band-tint rc-band-about" aria-label="About, citation, and news">
+    <div class="rc-band-inner rc-about-grid">
+      <div class="rc-about-copy">
+        <h2>About Ribocentre</h2>
+        <p><strong class="rc-about-term">Ribocentre</strong> is designed to contain comprehensive information of all natural ribozymes. Ribozymes are good systems for understanding the &lsquo;sequence - structure - function&rsquo; relationship of RNA molecules, since ribozymes are found in the genomes of species from all kingdoms of life and play a role in important reactions such as peptide-bond formation, RNA splicing, transfer RNA biosynthesis, and viral replication. This is therefore an excellent time to summarise these properties, and our new web-based database will make this generally accessible.</p>
+        <p>In addition to a brief introduction to ribozymes, on each <strong>ribozyme</strong> page, you&rsquo;ll see a timeline of vital breakthroughs in ribozyme research, representative structures and the chemical mechanism of this ribozyme. Besides, we provide multiple indexing and searching methods, you can index/search about the <strong>publications</strong>, <strong>structures</strong>, <strong>catalyses</strong> and <strong>applications</strong> of ribozymes that interest you. Users are welcomed to submit new ribozyme cases or related comments through the submission portal to help us improve our database.</p>
+        <p><a href="https://riboswitch.ribocentre.org/" target="_blank" rel="noopener"><strong class="rc-about-term">Riboswitch</strong></a> is a regulatory segment of a messenger RNA molecule that binds a small molecule, resulting in a change in the production of the proteins encoded by the mRNA. Welcome to the Ribocentre-switch database!</p>
+
+        <div class="rc-background-topics">
+          <p class="rc-topics-note">Ribozyme background topics (adapted from <a href="https://en.wikipedia.org/wiki/Ribozyme" target="_blank" rel="noopener">Wikipedia</a>):</p>
+          {{ content }}
+        </div>
+      </div>
+
+      <aside class="rc-about-side" aria-label="Citation and database news">
+        <div class="rc-cite-box">
+          <div class="rc-cite-top">
+            <h2>Cite Ribocentre</h2>
+            <button type="button" class="rc-copy-cite" data-copy-citation>Copy citation</button>
+          </div>
+          <p class="rc-cite-paper"><a href="https://academic.oup.com/nar/article/51/D1/D262/6731740" target="_blank" rel="noopener"><strong>Ribocentre: a database of ribozymes</strong></a></p>
+          <p class="rc-cite-authors">Jie Deng, Yaohuang Shi, Xuemei Peng, Yuanlin He, Xiaoxue Chen, Mengxiao Li, Xiaowei Lin, Wenjian Liao, Yuanyin Huang, Taijiao Jiang, David M.J. Lilley, Zhichao Miao, and Lin Huang</p>
+          <p class="rc-cite-meta"><i>Nucleic Acids Research</i> (2023) · <a href="https://doi.org/10.1093/nar/gkac840" target="_blank" rel="noopener">10.1093/nar/gkac840</a></p>
+        </div>
+
+        <div class="rc-news-box">
+          <div class="rc-cite-top">
+            <h2>Database news</h2>
+            <a class="rc-section-more" href="{{ '/allnews.html' | relative_url }}">All news →</a>
+          </div>
+          <ul class="rc-news-list">
+            {% assign updates = site.data.news | where_exp: "item", "item.headline" %}
+            {% for item in updates limit:3 %}
+            <li>
+              <span class="rc-news-date">{{ item.date | strip_html | remove: '&nbsp;' | strip }}</span>
+              <div class="rc-news-text">{{ item.headline | markdownify }}</div>
+            </li>
+            {% endfor %}
+          </ul>
+          <div class="rc-about-links">
+            <a href="{{ '/Helps/' | relative_url }}">Submit a ribozyme / Help</a>
+            <a href="https://riboswitch.ribocentre.org/" target="_blank" rel="noopener">Ribocentre-switch</a>
+            <a href="https://aptamer.ribocentre.org/" target="_blank" rel="noopener">Ribocentre-aptamer</a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
 </div>
+<script defer src="{{ '/js/home-portal.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>

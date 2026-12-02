@@ -1,0 +1,24 @@
+- image: VS_Home.png
+  title: Varkud satellite (VS) ribozyme
+  path: /docs/VS-ribozyme.html
+  meta: "1990 · Small ribozyme · 16 PDB structures"
+- image: HDV_Home.png
+  title: Hepatitis delta virus (HDV) ribozyme
+  path: /docs/HDV.html
+  meta: "1988 · Small ribozyme · RF00094 · 18 PDB structures"
+- image: GlmS_Home.png
+  title: glmS ribozyme
+  path: /docs/glms.html
+  meta: "2004 · Small ribozyme · RF00234 · 7 PDB structures"
+- image: Hairpin_Home.png
+  title: Hairpin ribozyme
+  path: /docs/Hairpin.html
+  meta: "1986 · Small ribozyme · RF00173 · 31 PDB structures"
+- image: Twister_Home.png
+  title: Twister ribozyme
+  path: /docs/twister.html
+  meta: "2014 · Small ribozyme · RF03160 · 6 PDB structures"
+- image: Twister-sister_Home.png
+  title: Twister-sister ribozyme
+  path: /docs/twister-sister.html
+  meta: "2015 · Small ribozyme · RF02681 · 3 PDB structures"

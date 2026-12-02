@@ -339,7 +339,7 @@ document.write(`<div id="${id}wikisection1"></div>`);
     <td>synthetic construct</td>
     <td>MR</td>
     <td>X-ray diffraction</td>
-    <td><a href="https://www.rcsb.org/structure/5DI2<br> &nbsp;&nbsp;"  target="_blank"   ><b> 5DI2<br> &nbsp;&nbsp;</b></a> </td>
+    <td><a href="https://www.rcsb.org/structure/5DI2"  target="_blank"   ><b> 5DI2<br> &nbsp;&nbsp;</b></a> </td>
     <td>2.99</td>
     <td>2015</td>
     <td>Biochemistry</td>

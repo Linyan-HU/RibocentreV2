@@ -13,6 +13,29 @@ module RibocentrePresentation
         next unless article
         title = source[/<title>(.*?)<\/title>/m, 1]
         article = article.gsub('{{ site.url }}', '').gsub('{{ site.baseurl }}', site.baseurl.to_s)
+        # Prevent slow external EBI MolStar CSS/JS from blocking HTML parsing of downstream
+        # sections (e.g. Catalytic mechanism and References) and footer rendering.
+        article = article.gsub(
+          'https://www.ebi.ac.uk/pdbe/pdb-component-library/css/pdbe-molstar-3.0.0.css',
+          "#{site.baseurl}/css/mol/pdbe-molstar-3.0.0.css"
+        )
+        if article.include?('pdbe-molstar-plugin-3.0.0.js')
+          loader = %(<script>(function(){if(window.__rcMolstarQueue)return;var q=window.__rcMolstarQueue=[];window.__rcOnMolstar=function(fn){if(window.PDBeMolstarPlugin){fn();}else{q.push(fn);}};var s=document.createElement('script');s.src='https://www.ebi.ac.uk/pdbe/pdb-component-library/js/pdbe-molstar-plugin-3.0.0.js';s.async=true;s.onload=function(){while(q.length){try{q.shift()();}catch(e){}}};document.head.appendChild(s);})();</script>)
+          article = article.gsub(
+            %r{<script\b[^>]*src=["']https://www\.ebi\.ac\.uk/pdbe/pdb-component-library/js/pdbe-molstar-plugin-3\.0\.0\.js["'][^>]*>\s*</script>}i,
+            loader
+          )
+          article = article.gsub(
+            %r{<script\b[^>]*>((?:(?!</script>).)*?new\s+PDBeMolstarPlugin\s*\(\)(?:(?!</script>).)*?)</script>}mi
+          ) do
+            body = Regexp.last_match(1).gsub(/\bvar\s+viewerInstance\b/, 'window.viewerInstance')
+            "<script>window.__rcOnMolstar(function(){#{body}});</script>"
+          end
+          article = article.gsub(
+            /viewerInstance\.canvas\.setBgColor/,
+            'if(window.viewerInstance&&viewerInstance.canvas)viewerInstance.canvas.setBgColor'
+          )
+        end
         page = Jekyll::PageWithoutAFile.new(site, site.source, 'docs', File.basename(file.path))
         page.content = "{% raw %}#{article}{% endraw %}"
         page.data = {'layout' => 'default', 'title' => title, 'sitemap' => false}

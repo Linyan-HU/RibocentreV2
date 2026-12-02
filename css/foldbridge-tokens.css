@@ -3,13 +3,14 @@
   --fontWeightRegular: 500;
   --fontWeightStrong: 600;
   --fontWeightHeading: 700;
-  /* Three text roles used across the site: title, body, and footnote. */
+  /* Four text roles used across the site: title (28px), section (22px), body (16px), footnote (13px). */
   --type-title-size: 1.75rem;
+  --type-section-size: 1.375rem;
   --type-body-size: 1rem;
-  --type-footnote-size: 0.8rem;
+  --type-footnote-size: 0.8125rem;
   --type-title-line-height: 1.2;
   --type-body-line-height: 1.55;
-  --type-footnote-line-height: 1.35;
+  --type-footnote-line-height: 1.4;
   --trackingTight: -0.01em;
   --trackingNormal: 0;
   --trackingWide: 0.02em;
