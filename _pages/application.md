@@ -8,10 +8,20 @@ permalink: /application/
 # Application
 
 <br><br>
-<strong>This page shows some of the applications of the collected ribozymes. We listed three kinds of applications, ‘Gene Expression System’, ‘Detection System’, and ‘Gene Editing System’ as shown in the following table. Two specific examples are also presented, as shown in the figures below.<strong>
+<strong>This page shows some of the applications of the collected ribozymes. We listed three kinds of applications, ‘Gene Expression System’, ‘Detection System’, and ‘Gene Editing System’ as shown in the following table. Two specific examples are also presented, as shown in the figures below.</strong>
 <br><br>
 
+<h4 id="click-into-different-sections">click into different sections:</h4>
+<ul>
+  <li><a href="#twister-example">Twister</a></li>
+  <li><a href="#hdv-example">HDV</a></li>
+  <li><a href="#gene-expression">Gene Expression System</a></li>
+  <li><a href="#detection-system">Detection System</a></li>
+  <li><a href="#gene-editing">Gene Editing System</a></li>
+</ul>
+
 > Twister
+{: #twister-example}
 
 To establish RNA aptamers with high stability and expression levels, Jaffrey's group designed the Tornado (twister-optimized RNA for durable overexpression) expression system for rapid RNA circularization. They use a P3 twister U2A ribozyme and a P1 twister ribozyme to generate RNAs of interest containing a 5' hydroxyl and 2',3'-cyclic phosphate. Then the 5' and 3' ends would become substrates for RtcB-mediated ligation.Finally, the RNAs of interest would be circularized.
 
@@ -22,6 +32,7 @@ To establish RNA aptamers with high stability and expression levels, Jaffrey's g
 
 
 > HDV
+{: #hdv-example}
 
 Schematic diagram for simple and effective generating in vitro transcripts with homogenous 5' ends and 3' ends. As show in this diagram, we use hammerhead and HDV ribozymes to produce homogenous RNA with any 5'- and 3'- terminal sequence.
 
@@ -35,6 +46,7 @@ Schematic diagram for simple and effective generating in vitro transcripts with 
 
 
 > Gene Expression system
+{: #gene-expression}
 
 Several ribozymes have been used for gene expression regulation. For instance, twister ribozyme can be engineered to the Tornado (‘Twister-optimized RNA for durable overexpression’) expression system for efficient expression of circular RNA. The hammerhead ribozyme was used to digest viral, oncogene or mutant mRNA. Other self-cleaving ribozymes have been designed to regulate gene expression in a ligand-dependent way.<br>
 
@@ -457,6 +469,7 @@ Several ribozymes have been used for gene expression regulation. For instance, t
 
 
 > Detection System
+{: #detection-system}
 
 Many ribozyme-based detection systems have been designed. For example, theophylline-dependent ribozymes can detect theophylline molecules in mammalian cells. Other detection targets, such as proteins or viruses, have also been designed. In addition, the temperature can be detected based on the self-cleavage ribozyme.<br>
 
@@ -562,6 +575,7 @@ Many ribozyme-based detection systems have been designed. For example, theophyll
 </html><br>
 
 > Gene Editing system
+{: #gene-editing}
 
 To overcome the uncontrolled nature of Cas9-gRNA complex cleavage activity in the current CRISPR/Cas9 system, several labs have designed ribozyme-induced gRNA release to achieve on-demand control of Cas9 activity.<br>
 

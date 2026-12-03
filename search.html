@@ -1,8 +1,29 @@
 ---
-title: Search
+title: Search Ribocentre
 layout: default
 permalink: /search.html
 ---
-<h2>Search</h2>
-<script async src="https://cse.google.com/cse.js?cx=2dcb771063bc36a13"></script>
-<div class="gcse-searchresults-only"></div>
+{% assign stats = site.data.ribozyme_statistics %}
+<h1>Search Ribocentre</h1>
+<form class="rc-search-form" role="search" action="{{ '/search.html' | relative_url }}">
+  <label for="site-query">Ribozyme family, PDB ID, Rfam accession, year or section</label>
+  <div>
+    <input type="search" id="site-query" name="q" placeholder="e.g. Twister, 4OJI, RF00008, Group II, 1986…" required>
+    <button type="submit" class="btn">Search</button>
+  </div>
+</form>
+<p id="search-status" role="status"></p>
+<ul class="rc-search-results" hidden>
+  <li data-terms="Ribozymes catalogue families small large natural ribozyme"><a href="{{ '/ribozyme/' | relative_url }}">Ribozyme Catalogue</a><span>Browse all {{ stats.records.size }} natural small and large ribozyme families</span></li>
+  <li data-terms="Sequences Rfam alignments FASTA RNAcentral similarity search"><a href="{{ '/sequence/' | relative_url }}">Sequences &amp; Rfam</a><span>{{ stats.rfam }} Rfam family alignments and RNAcentral sequence search</span></li>
+  <li data-terms="Structures 3D PDB crystal X-ray NMR cryo-EM resolution"><a href="{{ '/structure/' | relative_url }}">3D Structures</a><span>{{ stats.pdb }} experimental PDB structures indexed by family and resolution</span></li>
+  <li data-terms="Catalysis mechanisms active site acid base cleavage poster"><a href="{{ '/catalysis/' | relative_url }}">Catalysis</a><span>Catalytic mechanisms and reaction pathways of small and large ribozymes</span></li>
+  <li data-terms="Applications bioengineering biosensors gene regulation therapeutics synthetic biology"><a href="{{ '/application/' | relative_url }}">Applications</a><span>Ribozymes in gene regulation, biosensors, therapeutics, and bioengineering</span></li>
+  <li data-terms="Publications papers literature references articles"><a href="{{ '/publications/' | relative_url }}">Publications</a><span>{{ stats.publications }} curated ribozyme research publications</span></li>
+  <li data-terms="Help guide about team contact feedback"><a href="{{ '/Helps/' | relative_url }}">Help &amp; About</a><span>Database documentation, team, and contact information</span></li>
+  {% for rec in stats.records %}<li data-terms="{{ rec.name | escape }} {{ rec.size | escape }} ribozyme {{ rec.year | escape }} {{ rec.rfam | join: ' ' }} {{ rec.pdb | join: ' ' }}">
+    <a href="{{ rec.path | relative_url | escape }}">{{ rec.name | escape }}</a>
+    <span>{{ rec.size | escape }} ribozyme · {{ rec.year | escape }}{% if rec.rfam.size > 0 %} · {{ rec.rfam | join: ', ' }}{% endif %}{% if rec.pdb.size > 0 %} · {{ rec.pdb.size }} PDB ({{ rec.pdb | slice: 0, 5 | join: ', ' }}{% if rec.pdb.size > 5 %}, …{% endif %}){% endif %}</span>
+  </li>{% endfor %}
+</ul>
+<script defer src="{{ '/js/site-search.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
