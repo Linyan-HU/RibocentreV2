@@ -15,8 +15,8 @@ permalink: /publications/
 	<meta http-equiv="Content-type" content="text/html; charset=utf-8">
 	<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
 	<title>Ribozyme publication - export</title>
-	<link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.12.1/css/jquery.dataTables.min.css">
-	<link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/buttons/2.2.3/css/buttons.dataTables.min.css">
+	<link rel="stylesheet" type="text/css" href="{{ '/assets/vendor/tables/jquery.dataTables.min.css' | relative_url }}">
+	<link rel="stylesheet" type="text/css" href="{{ '/assets/vendor/tables/buttons.dataTables.min.css' | relative_url }}">
 </head>
     <style>
 		.table-style1 {
@@ -46,14 +46,14 @@ permalink: /publications/
   border-bottom: 1px solid rgba(0, 0, 0, 0);
 }
 	</style>
-    <script type="text/javascript"  src="https://code.jquery.com/jquery-3.5.1.js"></script>
-	<script type="text/javascript"  src="https://cdn.datatables.net/1.12.1/js/jquery.dataTables.min.js"></script>
-	<script type="text/javascript"  src="https://cdn.datatables.net/buttons/2.2.3/js/dataTables.buttons.min.js"></script>
-	<script type="text/javascript"  src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.1.3/jszip.min.js"></script>
-	<script type="text/javascript"  src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.53/pdfmake.min.js"></script>
-	<script type="text/javascript"  src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.53/vfs_fonts.js"></script>
-	<script type="text/javascript" src="https://cdn.datatables.net/buttons/2.2.3/js/buttons.html5.min.js"></script>
-	<script type="text/javascript"  src="https://cdn.datatables.net/buttons/2.2.3/js/buttons.print.min.js"></script>
+    <script type="text/javascript" src="{{ '/assets/vendor/tables/jquery-3.5.1.min.js' | relative_url }}"></script>
+	<script type="text/javascript" src="{{ '/assets/vendor/tables/jquery.dataTables.min.js' | relative_url }}"></script>
+	<script type="text/javascript" src="{{ '/assets/vendor/tables/dataTables.buttons.min.js' | relative_url }}"></script>
+	<script type="text/javascript" src="{{ '/assets/vendor/tables/jszip.min.js' | relative_url }}"></script>
+	<script type="text/javascript" src="{{ '/assets/vendor/tables/pdfmake.min.js' | relative_url }}"></script>
+	<script type="text/javascript" src="{{ '/assets/vendor/tables/vfs_fonts.js' | relative_url }}"></script>
+	<script type="text/javascript" src="{{ '/assets/vendor/tables/buttons.html5.min.js' | relative_url }}"></script>
+	<script type="text/javascript" src="{{ '/assets/vendor/tables/buttons.print.min.js' | relative_url }}"></script>
 	<script type="text/javascript">
 
 		$(document).ready(function() {

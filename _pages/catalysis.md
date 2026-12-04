@@ -15,13 +15,13 @@ permalink: /catalysis/
 
 > Small ribozymes
 
-<img src="https://www.ribocentre.org/images/CataPic/catalysis.png" alt="drawing" style="weight:900px;height:1900px;display:block;margin:0 auto;" class="img-responsive"><br>
+<img src="{{ '/images/CataPic/catalysis.png' | relative_url }}" width="2268" height="4615" alt="Small ribozymes catalytic participants poster" style="width:900px;max-width:100%;height:auto;display:block;margin:0 auto;" class="img-responsive"><br>
 
 <a href="https://www.ribocentre.org/downloads/Catalysis_poster_Small_ribozyme.pdf" target="_blank" download="Catalysis_poster_Small_ribozyme.pdf"><button class="btn btn-secondary"><span class="rc-icon rc-i-download" aria-hidden="true"></span>&nbsp;&nbsp;Download Poster</button></a><br><br>
 
 > Large ribozymes
 
-<img src="https://www.ribocentre.org/images/CataPic/catalysis-L.png" alt="drawing" style="weight:900px;height:1900px;display:block;margin:0 auto;" class="img-responsive"><br>
+<img src="{{ '/images/CataPic/catalysis-L.png' | relative_url }}" width="2268" height="4615" alt="Large ribozymes catalytic participants poster" style="width:900px;max-width:100%;height:auto;display:block;margin:0 auto;" class="img-responsive"><br>
 
 <a href="https://www.ribocentre.org/downloads/Catalysis_poster_Large_ribozyme.pdf" target="_blank" download="Catalysis_poster_Large_ribozyme.pdf"><button class="btn btn-secondary"><span class="rc-icon rc-i-download" aria-hidden="true"></span>&nbsp;&nbsp;Download Poster</button></a><br><br>
 

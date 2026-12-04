@@ -34,7 +34,7 @@
   --family-d: #3E9463;  --family-d-bg: #E6F3EC;
   /* E/F 后续补：--family-e(黄) / --family-f(品红) */
   --textPrimary: #1A1A1A;
-  --textSecondary: #5B5B5B;
+  --textSecondary: #1A1A1A;
   --textMuted: var(--textSecondary);
   --textAccent: #0874C4;
   --onPrimary: #F2F8FD;
@@ -44,7 +44,7 @@
   --radiusPanel: 16px;
   --page-max-width: 1400px;
   --feature-card-max-width: 1344px;
-  --feature-card-width: min(var(--feature-card-max-width), calc(100vw - 40px));
+  --feature-card-width: min(var(--feature-card-max-width), calc(100% - 40px));
   --panel-card-bg: #ffffff;
   --panel-card-border: 1px solid var(--border);
   --panel-card-radius: 38px;
