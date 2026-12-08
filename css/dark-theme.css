@@ -1,0 +1,1138 @@
+/* ==========================================================================
+   Ribocentre Dark Theme Overhaul
+   Shared RNA Centre dark palette + Ribocentre blue accent (#79c0ff).
+   Scoped strictly to html[data-theme="dark"] so light mode is untouched.
+   Loaded LAST in _includes/head.html.
+   ========================================================================== */
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* Shared RNA Centre dark tokens */
+  --dk-bg: #0d1117;
+  --dk-band: #11161d;
+  --dk-surface: #161b22;
+  --dk-surface-2: #1c2330;
+  --dk-border: rgba(255, 255, 255, 0.10);
+  --dk-border-strong: rgba(255, 255, 255, 0.18);
+  --dk-text: #ffffff;
+  --dk-text-2: #ffffff;
+  --dk-text-3: #ffffff;
+  --dk-accent: #79c0ff;
+  --dk-accent-strong: #a5d6ff;
+  --dk-accent-soft: rgba(121, 192, 255, 0.14);
+  --dk-zebra: #191f28;
+  --dk-row-hover: #212936;
+  --dk-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+
+  /* Map legacy site custom properties to the shared dark palette */
+  --background: var(--dk-bg);
+  --backgroundStrong: var(--dk-band);
+  --surface: var(--dk-surface);
+  --surfaceAlt: var(--dk-surface-2);
+  --surfaceMuted: var(--dk-surface-2);
+  --border: var(--dk-border);
+  --borderSubtle: var(--dk-border);
+  --primary: var(--dk-accent);
+  --primaryHover: var(--dk-accent-strong);
+  --primarySoft: var(--dk-accent-soft);
+  --accent: var(--dk-accent);
+  --accentSoft: var(--dk-accent-soft);
+  --textPrimary: var(--dk-text);
+  --textSecondary: var(--dk-text-2);
+  --textMuted: var(--dk-text-3);
+  --textAccent: var(--dk-accent);
+  --onPrimary: #0d1117;
+  --shadow: var(--dk-shadow);
+  --shadowSoft: var(--dk-shadow);
+  --panel-card-bg: var(--dk-surface);
+  --panel-card-border: 1px solid var(--dk-border);
+  --panel-card-shadow: var(--dk-shadow);
+  --rc-table-head: var(--dk-surface-2);
+  --rc-table-stripe: var(--dk-zebra);
+  --rc-table-hover: var(--dk-row-hover);
+  --rc-table-line: var(--dk-border);
+  --rc-control-bg: var(--dk-surface-2);
+  --rc-footer-bg: var(--dk-bg);
+}
+
+/* Base page & typography */
+html[data-theme="dark"] body.rc-foldbridge {
+  --rc-accent: var(--dk-accent);
+  --rc-active-background: var(--dk-accent-soft);
+  --rc-card-background: var(--dk-surface);
+  background: var(--dk-bg);
+  color: var(--dk-text);
+}
+
+html[data-theme="dark"] .rc-foldbridge h1,
+html[data-theme="dark"] .rc-foldbridge h2,
+html[data-theme="dark"] .rc-foldbridge h3,
+html[data-theme="dark"] .rc-foldbridge h4,
+html[data-theme="dark"] .rc-foldbridge h5,
+html[data-theme="dark"] .rc-foldbridge h6 {
+  color: var(--dk-text);
+}
+
+html[data-theme="dark"] .rc-foldbridge a {
+  color: var(--dk-accent);
+}
+
+html[data-theme="dark"] .rc-foldbridge a:hover {
+  color: var(--dk-accent-strong);
+}
+
+html[data-theme="dark"] .rc-foldbridge small,
+html[data-theme="dark"] .rc-foldbridge figcaption,
+html[data-theme="dark"] .rc-foldbridge .post-meta {
+  color: var(--dk-text-2);
+}
+
+html[data-theme="dark"] .rc-foldbridge :focus-visible {
+  outline: 2px solid var(--dk-accent);
+  outline-offset: 3px;
+}
+
+html[data-theme="dark"] .rc-foldbridge hr {
+  border: 0;
+  border-top: 1px solid var(--dk-border);
+}
+
+/* Skip link (passes contrast both off-screen and on focus) */
+html[data-theme="dark"] .rc-skip {
+  background: var(--dk-surface-2);
+  color: var(--dk-accent-strong);
+  border: 1px solid var(--dk-border-strong);
+  border-radius: 8px;
+}
+
+/* Global top bar */
+html[data-theme="dark"] .rc-global-nav {
+  background: #080b10;
+  border-bottom: 1px solid var(--dk-border);
+}
+
+html[data-theme="dark"] .rc-global-nav a {
+  color: var(--dk-text);
+}
+
+html[data-theme="dark"] .rc-global-nav a:hover {
+  background: var(--dk-surface-2);
+  color: var(--dk-accent-strong);
+}
+
+html[data-theme="dark"] .rc-global-nav a:hover img {
+  filter: brightness(0) invert(1);
+}
+
+html[data-theme="dark"] .rc-global-nav a:last-child:hover img {
+  filter: none;
+}
+
+/* Site Header */
+html[data-theme="dark"] .rc-header {
+  background: var(--dk-bg);
+  border-top: 0;
+  border-bottom: 1px solid var(--dk-border);
+}
+
+html[data-theme="dark"] .rc-brand-mark img {
+  filter: brightness(0) invert(1);
+}
+
+html[data-theme="dark"] .rc-foldbridge .rc-kicker {
+  color: var(--dk-text-2);
+}
+
+/* Database switcher pills */
+html[data-theme="dark"] .rc-switch {
+  background: var(--dk-surface);
+  border: 1px solid var(--dk-border);
+  color: var(--dk-text) !important;
+  box-shadow: none;
+}
+
+html[data-theme="dark"] .rc-switch strong {
+  color: var(--dk-text);
+}
+
+html[data-theme="dark"] .rc-switch span {
+  color: var(--dk-text-2);
+}
+
+html[data-theme="dark"] .rc-switch:hover {
+  background: var(--dk-surface-2);
+  border-color: var(--dk-border-strong);
+  box-shadow: var(--dk-shadow);
+}
+
+html[data-theme="dark"] .rc-switch.active {
+  background: var(--dk-accent-soft);
+  border-color: var(--dk-accent);
+  box-shadow: none;
+}
+
+html[data-theme="dark"] .rc-switch.active strong {
+  color: var(--dk-accent-strong);
+}
+
+html[data-theme="dark"] .rc-switch.active span {
+  color: var(--dk-text-2);
+}
+
+/* Route nav */
+html[data-theme="dark"] .rc-route-nav a {
+  color: var(--dk-text);
+  border-color: transparent;
+}
+
+html[data-theme="dark"] .rc-route-nav a:hover,
+html[data-theme="dark"] .rc-route-nav a[aria-current="page"] {
+  background: var(--dk-accent-soft);
+  border-color: rgba(121, 192, 255, 0.36);
+  color: var(--dk-accent-strong);
+}
+
+/* Theme toggle & header global search */
+html[data-theme="dark"] .rc-search,
+html[data-theme="dark"] .rc-theme-toggle {
+  color-scheme: dark;
+  background: var(--dk-surface);
+  border: 1px solid var(--dk-border-strong);
+  color: var(--dk-text);
+}
+
+html[data-theme="dark"] .rc-theme-toggle:hover {
+  background: var(--dk-surface-2);
+  border-color: var(--dk-accent);
+  color: var(--dk-accent-strong);
+}
+
+html[data-theme="dark"] .rc-search:focus-within {
+  border-color: var(--dk-accent);
+  box-shadow: 0 0 0 2px rgba(121, 192, 255, 0.25);
+}
+
+html[data-theme="dark"] .rc-search input {
+  color: var(--dk-text);
+  background: transparent;
+}
+
+html[data-theme="dark"] .rc-search input::placeholder {
+  color: #ffffff;
+  opacity: 1;
+}
+
+html[data-theme="dark"] .rc-search button {
+  color: var(--dk-text-2);
+}
+
+html[data-theme="dark"] .rc-search button:hover {
+  color: var(--dk-accent-strong);
+}
+
+html[data-theme="dark"] .rc-menu-trigger:not([hidden]) {
+  background: var(--dk-surface);
+  border-color: var(--dk-border-strong);
+  color: var(--dk-text);
+}
+
+/* ==========================================================================
+   Home Portal Bands (/)
+   ========================================================================== */
+html[data-theme="dark"] body.rc-foldbridge.rc-home {
+  --rc-home-rule: var(--dk-border);
+  --rc-band-tint: var(--dk-band);
+  --rc-page-bg: var(--dk-bg);
+  background: var(--dk-bg);
+}
+
+html[data-theme="dark"] .rc-home .rc-header {
+  border-bottom: 1px solid var(--dk-border);
+}
+
+html[data-theme="dark"] .rc-band-white {
+  background: var(--dk-bg);
+}
+
+html[data-theme="dark"] .rc-band-tint {
+  background: var(--dk-band);
+  border-top: 1px solid var(--dk-border);
+  border-bottom: 1px solid var(--dk-border);
+}
+
+html[data-theme="dark"] .rc-band-about {
+  border-bottom: 0;
+}
+
+/* Band 1: Hero (keeps deepened blue identity) */
+html[data-theme="dark"] .rc-band-hero {
+  background:
+    radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+    radial-gradient(720px 360px at 88% 12%, rgba(121, 192, 255, 0.18), transparent 65%),
+    linear-gradient(128deg, #07192d 0%, #0b2d52 54%, #0d3d70 100%);
+  background-size: 24px 24px, 100% 100%, 100% 100%;
+  border-bottom: 1px solid var(--dk-border);
+}
+
+html[data-theme="dark"] .rc-band-hero h2 {
+  color: var(--dk-text);
+}
+
+html[data-theme="dark"] .rc-band-hero .rc-hero-lead {
+  color: var(--dk-text-2);
+}
+
+html[data-theme="dark"] .rc-hero-search {
+  background: var(--dk-bg);
+  border: 1px solid var(--dk-border-strong);
+  box-shadow: var(--dk-shadow);
+}
+
+html[data-theme="dark"] .rc-hero-search:focus-within {
+  border-color: var(--dk-accent);
+  box-shadow: 0 0 0 3px rgba(121, 192, 255, 0.28), var(--dk-shadow);
+}
+
+html[data-theme="dark"] .rc-hero-search-icon {
+  color: var(--dk-text-2);
+}
+
+html[data-theme="dark"] .rc-main .rc-hero-search input[type="search"] {
+  background: transparent;
+  border: 0;
+  color: var(--dk-text);
+}
+
+html[data-theme="dark"] .rc-main .rc-hero-search input[type="search"]::placeholder {
+  color: #ffffff;
+  opacity: 1;
+}
+
+html[data-theme="dark"] .rc-main .rc-hero-search button.rc-hero-submit {
+  background: var(--dk-accent);
+  color: #0d1117;
+  border: 0;
+}
+
+html[data-theme="dark"] .rc-main .rc-hero-search button.rc-hero-submit:hover {
+  background: var(--dk-accent-strong);
+  color: #0d1117;
+}
+
+/* Hero autocomplete dropdown */
+html[data-theme="dark"] .rc-hero-suggest {
+  background: var(--dk-surface);
+  border: 1px solid var(--dk-border-strong);
+  box-shadow: var(--dk-shadow);
+}
+
+html[data-theme="dark"] .rc-suggest-item {
+  color: var(--dk-text);
+  border-bottom-color: var(--dk-border);
+}
+
+html[data-theme="dark"] .rc-suggest-item:hover,
+html[data-theme="dark"] .rc-suggest-item:focus-visible {
+  background: var(--dk-surface-2);
+  color: var(--dk-accent-strong);
+}
+
+html[data-theme="dark"] .rc-suggest-main strong {
+  color: var(--dk-accent);
+}
+
+html[data-theme="dark"] .rc-suggest-main span,
+html[data-theme="dark"] .rc-suggest-meta {
+  color: var(--dk-text-2);
+}
+
+html[data-theme="dark"] .rc-suggest-footer {
+  background: var(--dk-surface-2);
+  color: var(--dk-accent);
+  border-top: 1px solid var(--dk-border);
+}
+
+html[data-theme="dark"] .rc-hero-examples {
+  color: var(--dk-text-2);
+}
+
+html[data-theme="dark"] .rc-main .rc-hero-examples button.rc-hero-chip {
+  background: rgba(13, 17, 23, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  color: var(--dk-text);
+}
+
+html[data-theme="dark"] .rc-main .rc-hero-examples button.rc-hero-chip:hover {
+  background: var(--dk-accent-soft);
+  border-color: var(--dk-accent);
+  color: var(--dk-accent-strong);
+}
+
+html[data-theme="dark"] .rc-band-hero .rc-hero-metrics {
+  color: var(--dk-text-2);
+}
+
+html[data-theme="dark"] .rc-hero-metrics strong {
+  color: var(--dk-text);
+}
+
+/* Band 2: Representative ribozymes atlas */
+html[data-theme="dark"] .rc-atlas-stage {
+  background: #ffffff;
+  border: 1px solid var(--dk-border-strong);
+  border-radius: 12px;
+  padding: 12px;
+  box-shadow: var(--dk-shadow);
+}
+
+html[data-theme="dark"] .rc-atlas-item {
+  background: var(--dk-surface);
+  border: 1px solid var(--dk-border);
+}
+
+html[data-theme="dark"] .rc-atlas-item:hover {
+  background: var(--dk-surface-2);
+  border-color: var(--dk-border-strong);
+}
+
+html[data-theme="dark"] .rc-atlas-item.is-active {
+  background: var(--dk-accent-soft);
+  border-color: var(--dk-accent);
+  box-shadow: inset 4px 0 0 var(--dk-accent);
+}
+
+html[data-theme="dark"] .rc-atlas-num {
+  background: var(--dk-surface-2);
+  color: var(--dk-accent);
+}
+
+html[data-theme="dark"] .rc-atlas-item.is-active .rc-atlas-num {
+  background: var(--dk-accent);
+  color: #0d1117;
+}
+
+html[data-theme="dark"] .rc-atlas-text strong {
+  color: var(--dk-text);
+}
+
+html[data-theme="dark"] .rc-atlas-item.is-active .rc-atlas-text strong,
+html[data-theme="dark"] .rc-atlas-item:hover .rc-atlas-text strong {
+  color: var(--dk-accent-strong);
+}
+
+html[data-theme="dark"] .rc-atlas-text span {
+  color: var(--dk-text-2);
+}
+
+html[data-theme="dark"] .rc-atlas-link {
+  color: var(--dk-accent);
+}
+
+html[data-theme="dark"] .rc-atlas-link:hover {
+  background: var(--dk-accent-soft);
+  color: var(--dk-accent-strong);
+}
+
+/* Band 3: Database resources cards */
+html[data-theme="dark"] .rc-resource-item {
+  background: var(--dk-surface);
+  border: 1px solid var(--dk-border);
+}
+
+html[data-theme="dark"] .rc-resource-item:hover {
+  background: var(--dk-surface-2);
+  border-color: var(--dk-border-strong);
+  box-shadow: var(--dk-shadow);
+}
+
+html[data-theme="dark"] .rc-res-icon {
+  background: var(--dk-accent-soft);
+  color: var(--dk-accent);
+}
+
+html[data-theme="dark"] .rc-res-top strong {
+  color: var(--dk-text);
+}
+
+html[data-theme="dark"] .rc-resource-item:hover .rc-res-top strong {
+  color: var(--dk-accent-strong);
+}
+
+html[data-theme="dark"] .rc-res-top span {
+  color: var(--dk-accent);
+}
+
+html[data-theme="dark"] .rc-res-copy p {
+  color: var(--dk-text-2);
+}
+
+/* Band 4: Database statistics charts */
+html[data-theme="dark"] .rc-stats {
+  --rc-stats-rule: var(--dk-border);
+  --rc-stats-axis: rgba(255, 255, 255, 0.22);
+  --rc-stats-grid: rgba(255, 255, 255, 0.08);
+  --rc-bar-track: rgba(255, 255, 255, 0.04);
+  --rc-bar-ghost: rgba(121, 192, 255, 0.22);
+  --pie-0: #54b8a8;
+  --pie-1: #e6a94e;
+  --pie-2: #d97c68;
+  --pie-3: #a58cd1;
+}
+
+html[data-theme="dark"] .rc-pie-slice {
+  stroke: var(--dk-bg);
+}
+
+html[data-theme="dark"] .rc-main .rc-stats button.rc-stats-link-btn {
+  background: transparent;
+  border: 1px solid var(--dk-border-strong);
+  color: var(--dk-accent);
+}
+
+html[data-theme="dark"] .rc-main .rc-stats button.rc-stats-link-btn:hover:not(:disabled) {
+  background: var(--dk-accent-soft);
+  border-color: var(--dk-accent);
+  color: var(--dk-accent-strong);
+}
+
+html[data-theme="dark"] .rc-stats-table {
+  background: var(--dk-surface);
+  border-color: var(--dk-border);
+}
+
+html[data-theme="dark"] .rc-stats-table thead th {
+  background: var(--dk-surface-2);
+  color: var(--dk-text);
+}
+
+html[data-theme="dark"] .rc-stats-table tbody td {
+  background: var(--dk-surface);
+  color: var(--dk-text);
+  border-bottom-color: var(--dk-border);
+}
+
+html[data-theme="dark"] .rc-stats-table tbody tr:nth-child(even) td {
+  background: var(--dk-zebra);
+}
+
+html[data-theme="dark"] .rc-stats-table tbody tr:hover td {
+  background: var(--dk-row-hover);
+}
+
+/* Band 5: About, citation & news */
+html[data-theme="dark"] .rc-cite-box,
+html[data-theme="dark"] .rc-news-box {
+  background: var(--dk-surface);
+  border: 1px solid var(--dk-border);
+}
+
+html[data-theme="dark"] .rc-cite-box {
+  border-left: 4px solid var(--dk-accent);
+}
+
+html[data-theme="dark"] .rc-main .rc-cite-box button.rc-copy-cite {
+  background: transparent;
+  border: 1px solid var(--dk-border-strong);
+  color: var(--dk-text);
+}
+
+html[data-theme="dark"] .rc-main .rc-cite-box button.rc-copy-cite:hover {
+  background: var(--dk-accent-soft);
+  border-color: var(--dk-accent);
+  color: var(--dk-accent-strong);
+}
+
+html[data-theme="dark"] .rc-topic summary {
+  color: var(--dk-accent);
+}
+
+html[data-theme="dark"] .rc-topic summary:hover {
+  color: var(--dk-accent-strong);
+}
+
+html[data-theme="dark"] .rc-news-date {
+  color: var(--dk-accent);
+}
+
+/* ==========================================================================
+   Subpage Containers, Cards, Blockquotes, Code, Legacy Tags
+   ========================================================================== */
+html[data-theme="dark"] .rc-foldbridge:not(.rc-home) .rc-content-row {
+  background: var(--dk-surface);
+  border: 1px solid var(--dk-border);
+  box-shadow: var(--dk-shadow);
+}
+
+html[data-theme="dark"] .rc-main .well,
+html[data-theme="dark"] .rc-lead,
+html[data-theme="dark"] .rc-collections,
+html[data-theme="dark"] .rc-paper-panel {
+  background: var(--dk-surface) !important;
+  border: 1px solid var(--dk-border) !important;
+  box-shadow: var(--dk-shadow);
+}
+
+html[data-theme="dark"] .rc-main .rc-home-intro {
+  background: var(--dk-surface) !important;
+}
+
+html[data-theme="dark"] .rc-main blockquote {
+  background: var(--dk-surface-2);
+  border-left: 3px solid var(--dk-accent);
+  border-radius: 0 8px 8px 0;
+  color: var(--dk-text);
+}
+
+html[data-theme="dark"] .rc-main blockquote p,
+html[data-theme="dark"] .rc-main blockquote h2,
+html[data-theme="dark"] .rc-main blockquote font {
+  color: var(--dk-text) !important;
+}
+
+/* Inline code, pre, kbd, and legacy <font color=Gray> (fixes /Helps/ contrast) */
+html[data-theme="dark"] .rc-main code,
+html[data-theme="dark"] .rc-main kbd,
+html[data-theme="dark"] .rc-main pre {
+  background: var(--dk-surface-2) !important;
+  color: var(--dk-text) !important;
+  border: 1px solid var(--dk-border);
+  border-radius: 5px;
+}
+
+html[data-theme="dark"] .rc-main code {
+  padding: 2px 6px;
+}
+
+html[data-theme="dark"] .rc-main code font,
+html[data-theme="dark"] .rc-main font[color="gray" i],
+html[data-theme="dark"] .rc-main font[color="grey" i],
+html[data-theme="dark"] .rc-main font[color="black" i],
+html[data-theme="dark"] .rc-main font[color="#000" i],
+html[data-theme="dark"] .rc-main font[color="#000000" i],
+html[data-theme="dark"] .rc-main [style*="color:black" i],
+html[data-theme="dark"] .rc-main [style*="color: black" i] {
+  color: var(--dk-text) !important;
+}
+
+html[data-theme="dark"] .rc-main code a,
+html[data-theme="dark"] .rc-main code font a {
+  color: var(--dk-accent) !important;
+}
+
+html[data-theme="dark"] .rc-main code a:hover,
+html[data-theme="dark"] .rc-main code font a:hover {
+  color: var(--dk-accent-strong) !important;
+}
+
+/* ==========================================================================
+   Inputs, Selects, Textareas & Buttons
+   ========================================================================== */
+html[data-theme="dark"] .rc-main input:not([type="checkbox"]):not([type="radio"]):not(.rc-hero-no-override),
+html[data-theme="dark"] .rc-main select,
+html[data-theme="dark"] .rc-main textarea {
+  color-scheme: dark;
+  background: var(--dk-bg);
+  border: 1px solid var(--dk-border-strong);
+  color: var(--dk-text);
+}
+
+html[data-theme="dark"] .rc-main input::placeholder,
+html[data-theme="dark"] .rc-main textarea::placeholder {
+  color: #ffffff;
+  opacity: 1;
+}
+
+html[data-theme="dark"] .rc-main input:not([type="checkbox"]):not([type="radio"]):focus,
+html[data-theme="dark"] .rc-main select:focus,
+html[data-theme="dark"] .rc-main textarea:focus {
+  border-color: var(--dk-accent);
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(121, 192, 255, 0.25);
+}
+
+html[data-theme="dark"] .rc-main .btn:not([type="submit"]),
+html[data-theme="dark"] .rc-main button:not([type="submit"]):not(.tablink):not([class*="msp-"]):not(.rc-hero-submit):not(.rc-hero-chip):not(.rc-atlas-select):not(.rc-year-col):not(.rc-cat-row):not(.rc-gs-card):not(.rc-gs-db-pill):not(.rc-gs-chip):not(.rc-toc-toggle):not(.rc-toc-top):not(.rc-copy-cite):not(.rc-stats-link-btn) {
+  background: transparent;
+  border: 1px solid var(--dk-border-strong);
+  color: var(--dk-text);
+}
+
+html[data-theme="dark"] .rc-main .btn:not([type="submit"]):hover,
+html[data-theme="dark"] .rc-main button:not([type="submit"]):not(.tablink):not([class*="msp-"]):not(.rc-hero-submit):not(.rc-hero-chip):not(.rc-atlas-select):not(.rc-year-col):not(.rc-cat-row):not(.rc-gs-card):not(.rc-gs-db-pill):not(.rc-gs-chip):not(.rc-toc-toggle):not(.rc-toc-top):not(.rc-copy-cite):not(.rc-stats-link-btn):hover {
+  background: var(--dk-surface-2);
+  border-color: var(--dk-accent);
+  color: var(--dk-accent-strong);
+}
+
+/* Primary action buttons */
+html[data-theme="dark"] .rc-foldbridge .rc-action,
+html[data-theme="dark"] body.rc-foldbridge .rc-main .rc-search-form button[type="submit"],
+html[data-theme="dark"] body.rc-foldbridge .rc-main .rc-gs-page-form button[type="submit"] {
+  background: var(--dk-accent);
+  border: 1px solid var(--dk-accent);
+  color: #0d1117;
+  font-weight: 700;
+}
+
+html[data-theme="dark"] .rc-foldbridge .rc-action:hover,
+html[data-theme="dark"] body.rc-foldbridge .rc-main .rc-search-form button[type="submit"]:hover,
+html[data-theme="dark"] body.rc-foldbridge .rc-main .rc-gs-page-form button[type="submit"]:hover {
+  background: var(--dk-accent-strong);
+  border-color: var(--dk-accent-strong);
+  color: #0d1117;
+}
+
+/* ==========================================================================
+   Tables & DataTables (overrides inline <style> & late-loaded vendor CSS)
+   ========================================================================== */
+html[data-theme="dark"] .rc-table-scroll,
+html[data-theme="dark"] .rc-dt-table-wrap {
+  background: var(--dk-surface);
+  border: 1px solid var(--dk-border);
+}
+
+html[data-theme="dark"] body.rc-foldbridge .rc-main table.table-style1,
+html[data-theme="dark"] body.rc-foldbridge .rc-main table.dataTable,
+html[data-theme="dark"] body.rc-foldbridge .rc-main #ribozyme table {
+  background-color: var(--dk-surface) !important;
+  border: 0 !important;
+  color: var(--dk-text) !important;
+}
+
+html[data-theme="dark"] body.rc-foldbridge .rc-main table.table-style1 thead th,
+html[data-theme="dark"] body.rc-foldbridge .rc-main table.dataTable thead th,
+html[data-theme="dark"] body.rc-foldbridge .rc-main #ribozyme th {
+  background-color: var(--dk-surface-2) !important;
+  color: var(--dk-text) !important;
+  border-bottom: 1px solid var(--dk-border-strong) !important;
+}
+
+html[data-theme="dark"] body.rc-foldbridge .rc-main table.table-style1 tbody tr,
+html[data-theme="dark"] body.rc-foldbridge .rc-main table.dataTable tbody tr,
+html[data-theme="dark"] body.rc-foldbridge .rc-main #ribozyme tbody tr {
+  background-color: var(--dk-surface) !important;
+}
+
+html[data-theme="dark"] body.rc-foldbridge .rc-main table.table-style1 td,
+html[data-theme="dark"] body.rc-foldbridge .rc-main table.dataTable td,
+html[data-theme="dark"] body.rc-foldbridge .rc-main #ribozyme td {
+  background-color: var(--dk-surface) !important;
+  color: var(--dk-text) !important;
+  border-bottom: 1px solid var(--dk-border) !important;
+}
+
+html[data-theme="dark"] body.rc-foldbridge .rc-main table.table-style1 tbody tr:nth-child(even) td,
+html[data-theme="dark"] body.rc-foldbridge .rc-main table.dataTable tbody tr:nth-child(even) td,
+html[data-theme="dark"] body.rc-foldbridge .rc-main #ribozyme tbody tr:nth-child(even) td {
+  background-color: var(--dk-zebra) !important;
+}
+
+html[data-theme="dark"] body.rc-foldbridge .rc-main table.table-style1 tbody tr:hover td,
+html[data-theme="dark"] body.rc-foldbridge .rc-main table.dataTable tbody tr:hover td,
+html[data-theme="dark"] body.rc-foldbridge .rc-main #ribozyme tbody tr:hover td {
+  background-color: var(--dk-row-hover) !important;
+}
+
+html[data-theme="dark"] body.rc-foldbridge .rc-main #ribozyme .rc-family-table th[scope="rowgroup"],
+html[data-theme="dark"] body.rc-foldbridge .rc-main td[colspan] {
+  background-color: var(--dk-surface-2) !important;
+  color: var(--dk-accent) !important;
+  border-bottom: 1px solid var(--dk-border-strong) !important;
+}
+
+/* DataTables toolbar, buttons, filter, info, pagination */
+html[data-theme="dark"] body.rc-foldbridge .rc-main .dataTables_wrapper {
+  color: var(--dk-text-2);
+}
+
+html[data-theme="dark"] body.rc-foldbridge .rc-main .dataTables_wrapper .dataTables_info,
+html[data-theme="dark"] body.rc-foldbridge .rc-main .dataTables_wrapper .dataTables_length,
+html[data-theme="dark"] body.rc-foldbridge .rc-main .dataTables_wrapper .dataTables_filter,
+html[data-theme="dark"] body.rc-foldbridge .rc-main .dataTables_wrapper .dataTables_filter label,
+html[data-theme="dark"] body.rc-foldbridge .rc-main .rc-match-count {
+  color: var(--dk-text-2) !important;
+}
+
+html[data-theme="dark"] body.rc-foldbridge .rc-main .dataTables_wrapper .dataTables_filter input,
+html[data-theme="dark"] body.rc-foldbridge .rc-main .dataTables_wrapper .dataTables_length select {
+  background: var(--dk-bg) !important;
+  border: 1px solid var(--dk-border-strong) !important;
+  color: var(--dk-text) !important;
+}
+
+html[data-theme="dark"] body.rc-foldbridge .rc-main .dataTables_wrapper .dt-buttons .dt-button {
+  background: transparent !important;
+  background-image: none !important;
+  border: 1px solid var(--dk-border-strong) !important;
+  color: var(--dk-text) !important;
+}
+
+html[data-theme="dark"] body.rc-foldbridge .rc-main .dataTables_wrapper .dt-buttons .dt-button:hover {
+  background: var(--dk-surface-2) !important;
+  background-image: none !important;
+  border-color: var(--dk-accent) !important;
+  color: var(--dk-accent-strong) !important;
+}
+
+html[data-theme="dark"] body.rc-foldbridge .rc-main .dataTables_wrapper .dataTables_paginate .paginate_button,
+html[data-theme="dark"] body.rc-foldbridge .rc-main .dataTables_wrapper .dataTables_paginate .paginate_button a,
+html[data-theme="dark"] body.rc-foldbridge .rc-main .dataTables_wrapper .dataTables_paginate .paginate_button span {
+  color: var(--dk-text) !important;
+}
+
+html[data-theme="dark"] body.rc-foldbridge .rc-main .dataTables_wrapper .dataTables_paginate .paginate_button {
+  background: var(--dk-surface-2) !important;
+  background-image: none !important;
+  border: 1px solid var(--dk-border-strong) !important;
+  box-shadow: none !important;
+}
+
+html[data-theme="dark"] body.rc-foldbridge .rc-main .dataTables_wrapper .dataTables_paginate .paginate_button:hover:not(.disabled):not(.uk-disabled):not(.current):not(.uk-active) {
+  background: var(--dk-accent-soft) !important;
+  background-image: none !important;
+  border-color: var(--dk-accent) !important;
+  color: var(--dk-accent-strong) !important;
+}
+
+html[data-theme="dark"] body.rc-foldbridge .rc-main .dataTables_wrapper .dataTables_paginate .paginate_button:hover:not(.disabled):not(.uk-disabled):not(.current):not(.uk-active) a {
+  color: var(--dk-accent-strong) !important;
+}
+
+html[data-theme="dark"] body.rc-foldbridge .rc-main .dataTables_wrapper .dataTables_paginate .paginate_button.current,
+html[data-theme="dark"] body.rc-foldbridge .rc-main .dataTables_wrapper .dataTables_paginate .paginate_button.current:hover,
+html[data-theme="dark"] body.rc-foldbridge .rc-main .dataTables_wrapper .dataTables_paginate .paginate_button.uk-active,
+html[data-theme="dark"] body.rc-foldbridge .rc-main .dataTables_wrapper .dataTables_paginate .paginate_button.uk-active:hover {
+  background: var(--dk-accent) !important;
+  background-image: none !important;
+  border-color: var(--dk-accent) !important;
+  color: #0d1117 !important;
+  font-weight: 700 !important;
+}
+
+html[data-theme="dark"] body.rc-foldbridge .rc-main .dataTables_wrapper .dataTables_paginate .paginate_button.current a,
+html[data-theme="dark"] body.rc-foldbridge .rc-main .dataTables_wrapper .dataTables_paginate .paginate_button.current span,
+html[data-theme="dark"] body.rc-foldbridge .rc-main .dataTables_wrapper .dataTables_paginate .paginate_button.uk-active a,
+html[data-theme="dark"] body.rc-foldbridge .rc-main .dataTables_wrapper .dataTables_paginate .paginate_button.uk-active span {
+  color: #0d1117 !important;
+}
+
+html[data-theme="dark"] body.rc-foldbridge .rc-main .dataTables_wrapper .dataTables_paginate .paginate_button.disabled,
+html[data-theme="dark"] body.rc-foldbridge .rc-main .dataTables_wrapper .dataTables_paginate .paginate_button.disabled:hover,
+html[data-theme="dark"] body.rc-foldbridge .rc-main .dataTables_wrapper .dataTables_paginate .paginate_button.uk-disabled,
+html[data-theme="dark"] body.rc-foldbridge .rc-main .dataTables_wrapper .dataTables_paginate .paginate_button.uk-disabled:hover {
+  background: transparent !important;
+  background-image: none !important;
+  border-color: var(--dk-border) !important;
+  color: rgba(255, 255, 255, 0.55) !important;
+  opacity: 1 !important;
+}
+
+html[data-theme="dark"] body.rc-foldbridge .rc-main .dataTables_wrapper .dataTables_paginate .paginate_button.disabled a,
+html[data-theme="dark"] body.rc-foldbridge .rc-main .dataTables_wrapper .dataTables_paginate .paginate_button.disabled span,
+html[data-theme="dark"] body.rc-foldbridge .rc-main .dataTables_wrapper .dataTables_paginate .paginate_button.uk-disabled a,
+html[data-theme="dark"] body.rc-foldbridge .rc-main .dataTables_wrapper .dataTables_paginate .paginate_button.uk-disabled span {
+  color: rgba(255, 255, 255, 0.55) !important;
+}
+
+html[data-theme="dark"] .dataTables_wrapper .dataTables_paginate .ellipsis {
+  color: var(--dk-text-2) !important;
+}
+
+/* DataTables Copy-to-clipboard info modal */
+html[data-theme="dark"] div.dt-button-info {
+  background: var(--dk-surface) !important;
+  border: 1px solid var(--dk-border-strong) !important;
+  color: var(--dk-text) !important;
+  box-shadow: var(--dk-shadow) !important;
+}
+
+html[data-theme="dark"] div.dt-button-info h2 {
+  background: var(--dk-surface-2) !important;
+  border-bottom: 1px solid var(--dk-border) !important;
+  color: var(--dk-text) !important;
+}
+
+/* ==========================================================================
+   Scientific Figures & Diagrams — Intentional White Plates (never invert)
+   ========================================================================== */
+html[data-theme="dark"] .rc-main #picid img:not(.rc-team-photo):not([src*="pic2.svg"]),
+html[data-theme="dark"] .rc-main .post-content > img,
+html[data-theme="dark"] .rc-main .post-content > p > img,
+html[data-theme="dark"] .rc-main .post-content > a > img,
+html[data-theme="dark"] .rc-plate img {
+  background: #ffffff;
+  padding: 8px;
+  border-radius: 10px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.28);
+}
+
+/* Legacy 2D/3D figure & MolStar viewer layout tables on /docs/*.html */
+html[data-theme="dark"] .rc-main .post-content .rc-table-scroll:has(> table:not(.table-style1):not(.dataTable)) {
+  background: #ffffff !important;
+  border: 1px solid var(--dk-border-strong);
+  border-radius: 12px;
+  padding: 8px;
+}
+
+html[data-theme="dark"] .rc-main .post-content .rc-table-scroll > table:not(.table-style1):not(.dataTable) {
+  background: transparent !important;
+  border: 0 !important;
+}
+
+html[data-theme="dark"] .rc-main .controlsSection button {
+  background: var(--dk-surface-2) !important;
+  border: 1px solid var(--dk-border-strong) !important;
+  color: var(--dk-text) !important;
+}
+
+html[data-theme="dark"] .rc-main .controlsSection button:hover {
+  background: var(--dk-bg) !important;
+  border-color: var(--dk-accent) !important;
+  color: var(--dk-accent-strong) !important;
+}
+
+html[data-theme="dark"] .rc-main #myViewer {
+  border-color: rgba(13, 17, 23, 0.16);
+}
+
+/* ==========================================================================
+   Timeline & Detail Pages (/docs/*.html)
+   ========================================================================== */
+html[data-theme="dark"] .rc-main .post-header {
+  border-bottom-color: var(--dk-border);
+}
+
+html[data-theme="dark"] .rc-main .timeline::before {
+  background-color: var(--dk-border-strong) !important;
+}
+
+html[data-theme="dark"] .rc-main .timeline > li > .timeline-panel {
+  background: var(--dk-surface-2) !important;
+  border: 1px solid var(--dk-border) !important;
+  color: var(--dk-text);
+  box-shadow: none;
+}
+
+html[data-theme="dark"] .rc-main .timeline > li > .timeline-panel::before {
+  border-left-color: var(--dk-border-strong) !important;
+  border-right-color: var(--dk-border-strong) !important;
+}
+
+html[data-theme="dark"] .rc-main .timeline > li > .timeline-panel::after {
+  border-left-color: var(--dk-surface-2) !important;
+  border-right-color: var(--dk-surface-2) !important;
+}
+
+html[data-theme="dark"] .rc-main .timeline .timeline-title {
+  color: var(--dk-text);
+}
+
+/* Left collapsible TOC sidebar */
+html[data-theme="dark"] .rc-doc-toc {
+  border-right-color: var(--dk-border);
+}
+
+html[data-theme="dark"] .rc-doc-toc .rc-toc-title {
+  color: var(--dk-text-2);
+}
+
+html[data-theme="dark"] .rc-main .rc-doc-toc button.rc-toc-toggle {
+  background: var(--dk-surface-2);
+  border: 1px solid var(--dk-border-strong);
+  color: var(--dk-text);
+}
+
+html[data-theme="dark"] .rc-main .rc-doc-toc button.rc-toc-toggle:hover {
+  background: var(--dk-accent-soft);
+  border-color: var(--dk-accent);
+  color: var(--dk-accent-strong);
+}
+
+html[data-theme="dark"] .rc-toc-link {
+  color: var(--dk-text-2);
+}
+
+html[data-theme="dark"] .rc-toc-link:hover {
+  background: var(--dk-surface-2);
+  color: var(--dk-text);
+}
+
+html[data-theme="dark"] .rc-toc-link[aria-current="location"] {
+  background: var(--dk-accent-soft);
+  border-left-color: var(--dk-accent);
+  color: var(--dk-accent-strong);
+}
+
+html[data-theme="dark"] .rc-main .rc-doc-toc button.rc-toc-top {
+  color: var(--dk-text-2);
+}
+
+html[data-theme="dark"] .rc-main .rc-doc-toc button.rc-toc-top:hover {
+  background: var(--dk-surface-2);
+  color: var(--dk-accent-strong);
+}
+
+@media (max-width: 1080px) {
+  html[data-theme="dark"] .rc-doc-toc {
+    background: var(--dk-surface);
+    border-bottom-color: var(--dk-border);
+  }
+  html[data-theme="dark"] .rc-toc-link {
+    background: var(--dk-surface-2);
+  }
+  html[data-theme="dark"] .rc-toc-link[aria-current="location"] {
+    background: var(--dk-accent-soft);
+    color: var(--dk-accent-strong);
+  }
+}
+
+/* Team cards (/Helps/) */
+html[data-theme="dark"] .rc-team-card {
+  background: var(--dk-surface-2);
+  border: 1px solid var(--dk-border);
+}
+
+html[data-theme="dark"] .rc-team-copy > i {
+  color: var(--dk-text-2);
+}
+
+/* ==========================================================================
+   Global Search Dropdown & Page (/global-search/ & /search.html)
+   ========================================================================== */
+html[data-theme="dark"] [data-gs-db="ribozyme"] {
+  --gs-db-color: #79c0ff;
+  --gs-db-soft: rgba(121, 192, 255, 0.14);
+  --gs-db-text: #a5d6ff;
+}
+
+html[data-theme="dark"] [data-gs-db="riboswitch"] {
+  --gs-db-color: #7ee2a8;
+  --gs-db-soft: rgba(126, 226, 168, 0.14);
+  --gs-db-text: #a7f0c4;
+}
+
+html[data-theme="dark"] [data-gs-db="aptamer"] {
+  --gs-db-color: #d2a8ff;
+  --gs-db-soft: rgba(210, 168, 255, 0.14);
+  --gs-db-text: #e2c5ff;
+}
+
+html[data-theme="dark"] [data-gs-db="foldbridge"] {
+  --gs-db-color: #f2cc60;
+  --gs-db-soft: rgba(242, 204, 96, 0.14);
+  --gs-db-text: #f8de8f;
+}
+
+html[data-theme="dark"] .rc-gs-panel {
+  background: var(--dk-surface);
+  border: 1px solid var(--dk-border-strong);
+  color: var(--dk-text);
+  box-shadow: var(--dk-shadow);
+}
+
+html[data-theme="dark"] .rc-gs-summary,
+html[data-theme="dark"] .rc-gs-footer {
+  background: var(--dk-surface-2);
+  border-color: var(--dk-border);
+}
+
+html[data-theme="dark"] .rc-gs-db-pill {
+  background: var(--dk-surface);
+  border-color: var(--dk-border);
+  color: var(--dk-text);
+}
+
+html[data-theme="dark"] .rc-gs-db-pill.is-empty .rc-gs-count,
+html[data-theme="dark"] .rc-gs-card.is-empty .rc-gs-card-presence {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--dk-text-2);
+}
+
+html[data-theme="dark"] .rc-gs-group,
+html[data-theme="dark"] .rc-gs-group-head,
+html[data-theme="dark"] .rc-gs-item,
+html[data-theme="dark"] .rc-gs-section-head,
+html[data-theme="dark"] .rc-gs-list li {
+  border-color: var(--dk-border);
+}
+
+html[data-theme="dark"] .rc-gs-here-tag {
+  background: var(--dk-bg);
+  border-color: var(--dk-border-strong);
+  color: var(--gs-db-text);
+}
+
+html[data-theme="dark"] .rc-gs-chip {
+  background: var(--dk-surface-2);
+  border: 1px solid var(--dk-border-strong);
+  color: var(--dk-text-2);
+}
+
+html[data-theme="dark"] .rc-gs-chip:hover {
+  background: var(--dk-accent-soft);
+  border-color: var(--dk-accent);
+  color: var(--dk-accent-strong);
+}
+
+html[data-theme="dark"] .rc-main button.rc-gs-card,
+html[data-theme="dark"] button.rc-gs-card {
+  background: var(--dk-surface-2);
+  border-color: var(--dk-border);
+  border-top: 4px solid var(--gs-db-color);
+  color: var(--dk-text);
+}
+
+html[data-theme="dark"] .rc-main button.rc-gs-card:hover,
+html[data-theme="dark"] button.rc-gs-card:hover {
+  background: var(--dk-row-hover);
+  border-color: var(--dk-border-strong);
+  border-top-color: var(--gs-db-color);
+}
+
+html[data-theme="dark"] .rc-main button.rc-gs-card.is-selected,
+html[data-theme="dark"] button.rc-gs-card.is-selected {
+  background: var(--gs-db-soft);
+  border-color: var(--gs-db-color);
+}
+
+html[data-theme="dark"] .rc-gs-section {
+  background: var(--dk-surface-2);
+  border-color: var(--dk-border);
+}
+
+html[data-theme="dark"] .rc-gs-badge {
+  border-color: var(--dk-border);
+}
+
+html[data-theme="dark"] .rc-main .rc-gs-page-form input[type="search"] {
+  background: var(--dk-bg);
+  border: 1px solid var(--dk-border-strong);
+  color: var(--dk-text);
+}
+
+html[data-theme="dark"] .rc-gs-kbd-hint {
+  color: var(--dk-text-3);
+}
+
+/* ==========================================================================
+   Footer
+   ========================================================================== */
+html[data-theme="dark"] .rc-foldbridge .rc-footer,
+html[data-theme="dark"] .rc-home .rc-footer {
+  background: var(--dk-bg);
+  border-top: 1px solid var(--dk-border);
+}
+
+html[data-theme="dark"] .rc-footer .panel-footer {
+  background: transparent !important;
+  color: var(--dk-text-2) !important;
+}
+
+html[data-theme="dark"] .rc-footer a {
+  color: var(--dk-accent);
+}
+
+html[data-theme="dark"] .rc-footer a:hover {
+  color: var(--dk-accent-strong);
+}

@@ -1,0 +1,31 @@
+---
+title: Global Search — RNA Centre Databases
+layout: default
+permalink: /global-search/
+---
+<div class="rc-gs-page" data-global-search-page="true" data-current-db="ribozyme" data-index-url="{{ '/data/global-search-index.json' | relative_url }}?v={{ site.time | date: '%s' }}" data-global-page="{{ '/global-search/' | relative_url }}">
+  <div class="rc-gs-page-hero">
+    <h1>Global Database Search</h1>
+    <p class="rc-gs-page-subtitle">Search across <strong>Ribocentre</strong> (ribozymes), <strong>Ribocentre-switch</strong> (riboswitches), <strong>Ribocentre-aptamer</strong> (RNA aptamers), and <strong>FoldBridge</strong> (probing-linked 3D structures) at once to see which databases contain your query and jump straight to the matching entry.</p>
+    <form class="rc-gs-page-form" role="search" action="{{ '/global-search/' | relative_url }}" method="get">
+      <input type="search" id="rc-global-query" name="q" placeholder="Search ribozyme, riboswitch, aptamer, probing method, PDB ID, or Rfam (e.g. FMN, GlmS, 4OJI, SHAPE)…" autocomplete="off">
+      <button type="submit">Search all 4 DBs</button>
+    </form>
+    <div class="rc-gs-chips" aria-label="Example cross-database queries">
+      <button type="button" class="rc-gs-chip" data-gs-example="FMN">FMN</button>
+      <button type="button" class="rc-gs-chip" data-gs-example="GlmS">GlmS</button>
+      <button type="button" class="rc-gs-chip" data-gs-example="4OJI">4OJI</button>
+      <button type="button" class="rc-gs-chip" data-gs-example="TPP">TPP</button>
+      <button type="button" class="rc-gs-chip" data-gs-example="Spinach">Spinach</button>
+      <button type="button" class="rc-gs-chip" data-gs-example="SHAPE">SHAPE</button>
+      <button type="button" class="rc-gs-chip" data-gs-example="Adenine">Adenine</button>
+      <button type="button" class="rc-gs-chip" data-gs-example="ATP">ATP</button>
+      <button type="button" class="rc-gs-chip" data-gs-example="RF00059">RF00059</button>
+      <button type="button" class="rc-gs-chip" data-gs-example="5GAG">5GAG</button>
+    </div>
+  </div>
+
+  <div id="rc-gs-cards" class="rc-gs-cards" role="group" aria-label="Database match overview"></div>
+  <p id="rc-gs-status" class="rc-gs-status-bar" role="status"></p>
+  <div id="rc-gs-sections" class="rc-gs-sections"></div>
+</div>

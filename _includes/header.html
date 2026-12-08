@@ -23,7 +23,7 @@
         </div></div>
         <div class="rc-search-tools">
           <button class="rc-theme-toggle" type="button"><span class="rc-to-dark">Switch to dark mode</span><span class="rc-to-light">Switch to light mode</span></button>
-          <form class="rc-search" action="{{ '/search.html' | relative_url }}" method="get" role="search"><input type="search" name="q" placeholder="Search Ribocentre" aria-label="Search Ribocentre" required><button type="submit" aria-label="Search"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001q.044.06.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1 1 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0"/></svg></button></form>
+          <form class="rc-search" action="{{ '/global-search/' | relative_url }}" method="get" role="search" data-global-search="true" data-current-db="ribozyme" data-index-url="{{ '/data/global-search-index.json' | relative_url }}?v={{ site.time | date: '%s' }}" data-global-page="{{ '/global-search/' | relative_url }}"><input type="search" name="q" placeholder="Search 4 databases" aria-label="Global search across Ribocentre, Ribocentre-switch, Ribocentre-aptamer, and FoldBridge" autocomplete="off" required><button type="submit" aria-label="Global search"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001q.044.06.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1 1 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0"/></svg></button></form>
         </div>
       </div>
       <nav class="rc-route-nav" aria-label="Primary navigation">

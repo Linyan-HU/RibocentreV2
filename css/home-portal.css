@@ -800,3 +800,29 @@ html[data-theme="dark"] .rc-main .rc-cite-box button.rc-copy-cite {
     padding: 8px 14px;
   }
 }
+
+/* Shared hero height across Ribocentre / Riboswitch / Aptamer / FoldBridge (desktop).
+   Keep in sync with foldbridge-hero.css (.fb-portal-hero, min-height: 340px). */
+@media (min-width: 821px) {
+  .rc-band-hero {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    box-sizing: border-box;
+    min-height: 340px;
+    padding: 24px 0;
+  }
+}
+
+/* News module: no trailing gap now that the link row below it is removed */
+.rc-news-box .rc-news-list:last-child {
+  margin-bottom: 0;
+}
+
+/* News module text at body size */
+.rc-news-box .rc-news-date,
+.rc-news-box .rc-news-text,
+.rc-news-box .rc-news-text p {
+  font-size: var(--type-body-size);
+  line-height: 1.55;
+}
